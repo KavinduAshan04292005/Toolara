@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kavinduashan04292005.github.io/Toolara/sitemap.xml
