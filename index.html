@@ -696,5 +696,79 @@ function removeImageBackground() {
     "Background removal service is not connected yet. Please check back soon.";
 }
 </script>
+ 
+<!-- Toolora Text to PDF -->
+<section id="text-to-pdf" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>Text to PDF Converter</h2>
+  <p>Write your text and download it as a PDF for free.</p>
+
+  <input type="text" id="textPdfTitle" placeholder="Enter PDF file name"
+    style="width:90%;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;">
+
+  <textarea id="textPdfContent" placeholder="Write your text here..."
+    style="width:90%;height:180px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:Arial,sans-serif;"></textarea>
+
+  <br>
+  <button onclick="createTooloraPDF()"
+    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Download PDF
+  </button>
+
+  <p id="textPdfMessage"></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function createTooloraPDF() {
+  const title = document.getElementById("textPdfTitle").value.trim();
+  const content = document.getElementById("textPdfContent").value.trim();
+  const message = document.getElementById("textPdfMessage");
+
+  if (!content) {
+    message.textContent = "Please enter some text first.";
+    return;
+  }
+
+  if (!window.jspdf) {
+    message.textContent = "PDF library could not load. Please refresh.";
+    return;
+  }
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF();
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    const safeTitle = (title || "toolora-document")
+      .replace(/[<>:"/\\|?*\x00-\x1F]/g, "-")
+      .slice(0, 80);
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(18);
+    pdf.text(title || "My Document", 15, 20);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(12);
+
+    const lines = pdf.splitTextToSize(content, pageWidth - 30);
+    let y = 32;
+
+    lines.forEach(line => {
+      if (y > pageHeight - 15) {
+        pdf.addPage();
+        y = 20;
+      }
+      pdf.text(line, 15, y);
+      y += 7;
+    });
+
+    pdf.save(safeTitle + ".pdf");
+    message.textContent = "Your PDF has been created successfully!";
+  } catch (error) {
+    message.textContent = "Could not create PDF. Please try again.";
+  }
+}
+</script>
 </body>
 </html>
