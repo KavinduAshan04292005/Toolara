@@ -225,6 +225,139 @@ footer strong{color:white}
   <div class="result" id="caseResult">Converted text appears here</div>
  </div>
 
+ <div class="card" id="qr-generator" data-category="other" data-name="qr code generator">
+  <h2>QR Code Generator</h2>
+  <p>Create your own QR code for free!</p>
+
+  <input
+    id="qrInput"
+    type="text"
+    placeholder="Enter website URL or text"
+    style="width:90%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0;"
+  >
+
+  <br>
+
+  <button onclick="generateQR()"
+    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Generate QR Code
+  </button>
+
+  <div id="qrResult" style="margin:25px auto;"></div>
+
+  <button id="qrDownload" onclick="downloadQR()"
+    style="display:none;padding:12px 25px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Download QR Code
+  </button>
+
+  <p id="qrMessage" style="color:#d33;"></p>
+</div>
+  <div class="card" id="image-to-pdf" data-category="other" data-name="image to pdf">
+  <h2>Image to PDF Converter</h2>
+  <p>Convert your images into a PDF file for free.</p>
+
+  <input type="file" id="imageFiles" accept="image/*" multiple style="margin:15px 0;">
+  <br>
+  <button onclick="convertImagesToPDF()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Convert to PDF
+  </button>
+  <p id="pdfMessage"></p>
+</div>
+  <div class="card" id="pdf-to-image" data-category="other" data-name="pdf to image">
+  <h2>PDF to Image Converter</h2>
+  <p>Convert PDF pages into JPG images for free.</p>
+
+  <input type="file" id="pdfFile" accept="application/pdf" style="margin:15px 0;">
+  <br>
+  <button onclick="convertPDFToImages()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Convert to JPG
+  </button>
+  <div id="pdfImages" style="margin:20px auto;"></div>
+  <p id="pdfImageMessage"></p>
+</div>
+  <div class="card" id="image-resizer" data-category="other" data-name="image resizer">
+  <h2>Image Resizer</h2>
+  <p>Resize your images online for free.</p>
+
+  <input type="file" id="resizeImage" accept="image/*">
+  <br><br>
+
+  <label>Width (px)</label>
+  <input type="number" id="resizeWidth" min="1" max="10000" placeholder="Width" style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
+
+  <label>Height (px)</label>
+  <input type="number" id="resizeHeight" min="1" max="10000" placeholder="Height" style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
+
+  <br>
+  <label style="display:inline-block;margin:12px;">
+    <input type="checkbox" id="keepRatio" checked>
+    Keep aspect ratio
+  </label>
+  <br>
+
+  <button onclick="resizeTooloraImage()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Resize Image
+  </button>
+
+  <div id="resizePreview" style="margin:20px auto;"></div>
+  <a id="resizeDownload" style="display:none;padding:12px 25px;background:#16a36a;color:white;text-decoration:none;border-radius:8px;" download="toolora-resized.jpg">Download Image</a>
+  <p id="resizeMessage"></p>
+  </div>
+  <div class="card" id="background-remover" data-category="other" data-name="background remover">
+  <h2>Background Remover</h2>
+  <p>Remove image backgrounds and create transparent PNGs.</p>
+
+  <input type="file" id="bgImageFile" accept="image/*">
+  <br><br>
+
+  <button onclick="removeImageBackground()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Remove Background
+  </button>
+
+  <div id="bgImagePreview" style="margin:20px auto;"></div>
+  <p id="bgImageMessage"></p>
+</div>
+  <div class="card" id="text-to-pdf" data-category="other" data-name="text to pdf">
+  <h2>Text to PDF Converter</h2>
+  <p>Write your text and download it as a PDF for free.</p>
+
+  <input type="text" id="textPdfTitle" placeholder="Enter PDF file name"
+    style="width:90%;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;">
+
+  <textarea id="textPdfContent" placeholder="Write your text here..."
+    style="width:90%;height:180px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:Arial,sans-serif;"></textarea>
+
+  <br>
+  <button onclick="createTooloraPDF()"
+    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Download PDF
+  </button>
+
+  <p id="textPdfMessage"></p>
+</div>
+  <div class="card" id="json-formatter" data-category="other" data-name="json formatter">
+  <h2>JSON Formatter & Validator</h2>
+  <p>Format, validate and copy your JSON code for free.</p>
+
+  <textarea id="jsonInput" placeholder='Paste your JSON here...'
+    style="width:90%;height:160px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"></textarea>
+
+  <br>
+  <button onclick="formatTooloraJSON()"
+    style="padding:12px 20px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
+    Format JSON
+  </button>
+
+  <button onclick="copyTooloraJSON()"
+    style="padding:12px 20px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
+    Copy JSON
+  </button>
+
+  <p id="jsonMessage"></p>
+
+  <textarea id="jsonOutput" readonly placeholder="Formatted JSON will appear here..."
+    style="width:90%;height:200px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"></textarea>
+</div>
  </div>
 </main>
 
@@ -314,33 +447,7 @@ function category(cat,btn){
 </script>
  
 <!-- Toolora QR Code Generator -->
-<section id="qr-generator" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>QR Code Generator</h2>
-  <p>Create your own QR code for free!</p>
 
-  <input
-    id="qrInput"
-    type="text"
-    placeholder="Enter website URL or text"
-    style="width:90%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0;"
-  >
-
-  <br>
-
-  <button onclick="generateQR()"
-    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Generate QR Code
-  </button>
-
-  <div id="qrResult" style="margin:25px auto;"></div>
-
-  <button id="qrDownload" onclick="downloadQR()"
-    style="display:none;padding:12px 25px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Download QR Code
-  </button>
-
-  <p id="qrMessage" style="color:#d33;"></p>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -400,17 +507,7 @@ function downloadQR() {
 </script>
  
 <!-- Toolora Image to PDF -->
-<section id="image-to-pdf" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>Image to PDF Converter</h2>
-  <p>Convert your images into a PDF file for free.</p>
 
-  <input type="file" id="imageFiles" accept="image/*" multiple style="margin:15px 0;">
-  <br>
-  <button onclick="convertImagesToPDF()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Convert to PDF
-  </button>
-  <p id="pdfMessage"></p>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -470,18 +567,7 @@ async function convertImagesToPDF() {
 </script>
  
 <!-- Toolora PDF to Image -->
-<section id="pdf-to-image" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>PDF to Image Converter</h2>
-  <p>Convert PDF pages into JPG images for free.</p>
 
-  <input type="file" id="pdfFile" accept="application/pdf" style="margin:15px 0;">
-  <br>
-  <button onclick="convertPDFToImages()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Convert to JPG
-  </button>
-  <div id="pdfImages" style="margin:20px auto;"></div>
-  <p id="pdfImageMessage"></p>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
@@ -545,34 +631,7 @@ async function convertPDFToImages() {
 </script>
  
 <!-- Toolora Image Resizer -->
-<section id="image-resizer" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>Image Resizer</h2>
-  <p>Resize your images online for free.</p>
 
-  <input type="file" id="resizeImage" accept="image/*">
-  <br><br>
-
-  <label>Width (px)</label>
-  <input type="number" id="resizeWidth" min="1" max="10000" placeholder="Width" style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
-
-  <label>Height (px)</label>
-  <input type="number" id="resizeHeight" min="1" max="10000" placeholder="Height" style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
-
-  <br>
-  <label style="display:inline-block;margin:12px;">
-    <input type="checkbox" id="keepRatio" checked>
-    Keep aspect ratio
-  </label>
-  <br>
-
-  <button onclick="resizeTooloraImage()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Resize Image
-  </button>
-
-  <div id="resizePreview" style="margin:20px auto;"></div>
-  <a id="resizeDownload" style="display:none;padding:12px 25px;background:#16a36a;color:white;text-decoration:none;border-radius:8px;" download="toolora-resized.jpg">Download Image</a>
-  <p id="resizeMessage"></p>
-</section>
 
 <script>
 let originalResizeImage = null;
@@ -664,20 +723,7 @@ function resizeTooloraImage() {
 </script>
  
 <!-- Toolora Background Remover -->
-<section id="background-remover" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>Background Remover</h2>
-  <p>Remove image backgrounds and create transparent PNGs.</p>
 
-  <input type="file" id="bgImageFile" accept="image/*">
-  <br><br>
-
-  <button onclick="removeImageBackground()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Remove Background
-  </button>
-
-  <div id="bgImagePreview" style="margin:20px auto;"></div>
-  <p id="bgImageMessage"></p>
-</section>
 
 <script>
 function removeImageBackground() {
@@ -698,24 +744,7 @@ function removeImageBackground() {
 </script>
  
 <!-- Toolora Text to PDF -->
-<section id="text-to-pdf" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>Text to PDF Converter</h2>
-  <p>Write your text and download it as a PDF for free.</p>
 
-  <input type="text" id="textPdfTitle" placeholder="Enter PDF file name"
-    style="width:90%;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;">
-
-  <textarea id="textPdfContent" placeholder="Write your text here..."
-    style="width:90%;height:180px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:Arial,sans-serif;"></textarea>
-
-  <br>
-  <button onclick="createTooloraPDF()"
-    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Download PDF
-  </button>
-
-  <p id="textPdfMessage"></p>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -772,29 +801,7 @@ function createTooloraPDF() {
 </script>
  
 <!-- Toolora JSON Formatter -->
-<section id="json-formatter" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
-  <h2>JSON Formatter & Validator</h2>
-  <p>Format, validate and copy your JSON code for free.</p>
 
-  <textarea id="jsonInput" placeholder='Paste your JSON here...'
-    style="width:90%;height:160px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"></textarea>
-
-  <br>
-  <button onclick="formatTooloraJSON()"
-    style="padding:12px 20px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
-    Format JSON
-  </button>
-
-  <button onclick="copyTooloraJSON()"
-    style="padding:12px 20px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
-    Copy JSON
-  </button>
-
-  <p id="jsonMessage"></p>
-
-  <textarea id="jsonOutput" readonly placeholder="Formatted JSON will appear here..."
-    style="width:90%;height:200px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"></textarea>
-</section>
 
 <script>
 function formatTooloraJSON() {
