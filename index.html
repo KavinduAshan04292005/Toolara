@@ -312,5 +312,91 @@ function category(cat,btn){
  search.value='';
 }
 </script>
+ 
+<!-- Toolora QR Code Generator -->
+<section id="qr-generator" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>QR Code Generator</h2>
+  <p>Create your own QR code for free!</p>
+
+  <input
+    id="qrInput"
+    type="text"
+    placeholder="Enter website URL or text"
+    style="width:90%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0;"
+  >
+
+  <br>
+
+  <button onclick="generateQR()"
+    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Generate QR Code
+  </button>
+
+  <div id="qrResult" style="margin:25px auto;"></div>
+
+  <button id="qrDownload" onclick="downloadQR()"
+    style="display:none;padding:12px 25px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Download QR Code
+  </button>
+
+  <p id="qrMessage" style="color:#d33;"></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+let qrCode = null;
+
+function generateQR() {
+  const input = document.getElementById("qrInput").value.trim();
+  const result = document.getElementById("qrResult");
+  const message = document.getElementById("qrMessage");
+  const download = document.getElementById("qrDownload");
+
+  result.innerHTML = "";
+  message.textContent = "";
+  download.style.display = "none";
+
+  if (!input) {
+    message.textContent = "Please enter some text or a URL.";
+    return;
+  }
+
+  if (typeof QRCode === "undefined") {
+    message.textContent = "QR library could not load. Please refresh and try again.";
+    return;
+  }
+
+  qrCode = new QRCode(result, {
+    text: input,
+    width: 200,
+    height: 200,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  download.style.display = "inline-block";
+}
+
+function downloadQR() {
+  const result = document.getElementById("qrResult");
+  const canvas = result.querySelector("canvas");
+  const image = result.querySelector("img");
+
+  let url = "";
+
+  if (canvas) {
+    url = canvas.toDataURL("image/png");
+  } else if (image && image.src) {
+    url = image.src;
+  }
+
+  if (url) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "toolora-qr-code.png";
+    link.click();
+  }
+}
+</script>
 </body>
 </html>
