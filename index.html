@@ -468,5 +468,80 @@ async function convertImagesToPDF() {
   }
 }
 </script>
+ 
+<!-- Toolora PDF to Image -->
+<section id="pdf-to-image" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>PDF to Image Converter</h2>
+  <p>Convert PDF pages into JPG images for free.</p>
+
+  <input type="file" id="pdfFile" accept="application/pdf" style="margin:15px 0;">
+  <br>
+  <button onclick="convertPDFToImages()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Convert to JPG
+  </button>
+  <div id="pdfImages" style="margin:20px auto;"></div>
+  <p id="pdfImageMessage"></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+async function convertPDFToImages() {
+  const file = document.getElementById("pdfFile").files[0];
+  const output = document.getElementById("pdfImages");
+  const message = document.getElementById("pdfImageMessage");
+
+  output.innerHTML = "";
+  message.textContent = "";
+
+  if (!file) {
+    message.textContent = "Please select a PDF file.";
+    return;
+  }
+
+  if (!window.pdfjsLib) {
+    message.textContent = "PDF library could not load. Please refresh.";
+    return;
+  }
+
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    message.textContent = "Converting PDF pages...";
+
+    const data = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({data}).promise;
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({scale: 1.5});
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+
+      await page.render({canvasContext: context, viewport}).promise;
+
+      const image = document.createElement("img");
+      image.src = canvas.toDataURL("image/jpeg", 0.9);
+      image.style.cssText = "max-width:100%;margin:15px auto;display:block;";
+
+      const link = document.createElement("a");
+      link.href = image.src;
+      link.download = "toolora-page-" + pageNumber + ".jpg";
+      link.textContent = "Download Page " + pageNumber + " JPG";
+      link.style.cssText = "display:inline-block;margin:10px;padding:10px 18px;background:#16a36a;color:white;text-decoration:none;border-radius:8px;";
+
+      output.appendChild(image);
+      output.appendChild(link);
+    }
+
+    message.textContent = "Conversion completed!";
+  } catch (error) {
+    message.textContent = "Could not convert this PDF. Please try another file.";
+  }
+}
+</script>
 </body>
 </html>
