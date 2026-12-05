@@ -543,5 +543,124 @@ async function convertPDFToImages() {
   }
 }
 </script>
+ 
+<!-- Toolora Image Resizer -->
+<section id="image-resizer" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>Image Resizer</h2>
+  <p>Resize your images online for free.</p>
+
+  <input type="file" id="resizeImage" accept="image/*">
+  <br><br>
+
+  <label>Width (px)</label>
+  <input type="number" id="resizeWidth" min="1" max="10000" placeholder="Width" style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
+
+  <label>Height (px)</label>
+  <input type="number" id="resizeHeight" min="1" max="10000" placeholder="Height" style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
+
+  <br>
+  <label style="display:inline-block;margin:12px;">
+    <input type="checkbox" id="keepRatio" checked>
+    Keep aspect ratio
+  </label>
+  <br>
+
+  <button onclick="resizeTooloraImage()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Resize Image
+  </button>
+
+  <div id="resizePreview" style="margin:20px auto;"></div>
+  <a id="resizeDownload" style="display:none;padding:12px 25px;background:#16a36a;color:white;text-decoration:none;border-radius:8px;" download="toolora-resized.jpg">Download Image</a>
+  <p id="resizeMessage"></p>
+</section>
+
+<script>
+let originalResizeImage = null;
+
+document.getElementById("resizeImage").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    document.getElementById("resizeMessage").textContent = "Please select an image file.";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      originalResizeImage = img;
+      document.getElementById("resizeWidth").value = img.width;
+      document.getElementById("resizeHeight").value = img.height;
+      document.getElementById("resizePreview").innerHTML = "";
+      document.getElementById("resizeDownload").style.display = "none";
+      document.getElementById("resizeMessage").textContent = "Image loaded successfully!";
+    };
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("resizeWidth").addEventListener("input", function() {
+  if (!originalResizeImage || !document.getElementById("keepRatio").checked) return;
+  const width = Number(this.value);
+  if (width > 0) {
+    document.getElementById("resizeHeight").value =
+      Math.round(width * originalResizeImage.height / originalResizeImage.width);
+  }
+});
+
+document.getElementById("resizeHeight").addEventListener("input", function() {
+  if (!originalResizeImage || !document.getElementById("keepRatio").checked) return;
+  const height = Number(this.value);
+  if (height > 0) {
+    document.getElementById("resizeWidth").value =
+      Math.round(height * originalResizeImage.width / originalResizeImage.height);
+  }
+});
+
+function resizeTooloraImage() {
+  const message = document.getElementById("resizeMessage");
+  const width = Number(document.getElementById("resizeWidth").value);
+  const height = Number(document.getElementById("resizeHeight").value);
+
+  if (!originalResizeImage) {
+    message.textContent = "Please upload an image first.";
+    return;
+  }
+
+  if (!Number.isInteger(width) || !Number.isInteger(height) ||
+      width < 1 || height < 1 || width > 10000 || height > 10000) {
+    message.textContent = "Enter valid dimensions between 1 and 10000 pixels.";
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(originalResizeImage, 0, 0, width, height);
+
+  const imageURL = canvas.toDataURL("image/jpeg", 0.92);
+
+  const preview = document.getElementById("resizePreview");
+  preview.innerHTML = "";
+
+  const resultImage = document.createElement("img");
+  resultImage.src = imageURL;
+  resultImage.style.cssText = "max-width:100%;height:auto;";
+  preview.appendChild(resultImage);
+
+  const download = document.getElementById("resizeDownload");
+  download.href = imageURL;
+  download.style.display = "inline-block";
+
+  message.textContent = "Image resized successfully!";
+}
+</script>
 </body>
 </html>
