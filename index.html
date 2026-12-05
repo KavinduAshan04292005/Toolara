@@ -770,5 +770,80 @@ function createTooloraPDF() {
   }
 }
 </script>
+ 
+<!-- Toolora JSON Formatter -->
+<section id="json-formatter" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>JSON Formatter & Validator</h2>
+  <p>Format, validate and copy your JSON code for free.</p>
+
+  <textarea id="jsonInput" placeholder='Paste your JSON here...'
+    style="width:90%;height:160px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"></textarea>
+
+  <br>
+  <button onclick="formatTooloraJSON()"
+    style="padding:12px 20px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
+    Format JSON
+  </button>
+
+  <button onclick="copyTooloraJSON()"
+    style="padding:12px 20px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
+    Copy JSON
+  </button>
+
+  <p id="jsonMessage"></p>
+
+  <textarea id="jsonOutput" readonly placeholder="Formatted JSON will appear here..."
+    style="width:90%;height:200px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"></textarea>
+</section>
+
+<script>
+function formatTooloraJSON() {
+  const input = document.getElementById("jsonInput").value.trim();
+  const output = document.getElementById("jsonOutput");
+  const message = document.getElementById("jsonMessage");
+
+  output.value = "";
+
+  if (!input) {
+    message.textContent = "Please enter JSON code first.";
+    message.style.color = "#d33";
+    return;
+  }
+
+  try {
+    const parsed = JSON.parse(input);
+    output.value = JSON.stringify(parsed, null, 4);
+    message.textContent = "Valid JSON! Successfully formatted.";
+    message.style.color = "#16a36a";
+  } catch (error) {
+    message.textContent = "Invalid JSON: " + error.message;
+    message.style.color = "#d33";
+  }
+}
+
+async function copyTooloraJSON() {
+  const output = document.getElementById("jsonOutput");
+  const message = document.getElementById("jsonMessage");
+
+  if (!output.value) {
+    message.textContent = "Please format JSON first.";
+    message.style.color = "#d33";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    message.textContent = "JSON copied successfully!";
+    message.style.color = "#16a36a";
+  } catch (error) {
+    output.select();
+    const copied = document.execCommand("copy");
+    message.textContent = copied
+      ? "JSON copied successfully!"
+      : "Please select and copy the formatted JSON.";
+    message.style.color = copied ? "#16a36a" : "#d33";
+  }
+}
+</script>
 </body>
 </html>
