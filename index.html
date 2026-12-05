@@ -398,5 +398,75 @@ function downloadQR() {
   }
 }
 </script>
+ 
+<!-- Toolora Image to PDF -->
+<section id="image-to-pdf" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>Image to PDF Converter</h2>
+  <p>Convert your images into a PDF file for free.</p>
+
+  <input type="file" id="imageFiles" accept="image/*" multiple style="margin:15px 0;">
+  <br>
+  <button onclick="convertImagesToPDF()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Convert to PDF
+  </button>
+  <p id="pdfMessage"></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+async function convertImagesToPDF() {
+  const files = document.getElementById("imageFiles").files;
+  const message = document.getElementById("pdfMessage");
+
+  if (!files.length) {
+    message.textContent = "Please select at least one image.";
+    return;
+  }
+
+  if (!window.jspdf) {
+    message.textContent = "PDF library could not load. Please refresh.";
+    return;
+  }
+
+  message.textContent = "Creating your PDF...";
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF();
+
+    for (let i = 0; i < files.length; i++) {
+      const data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(files[i]);
+      });
+
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = data;
+      });
+
+      if (i > 0) pdf.addPage();
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const ratio = Math.min(pageWidth / image.width, pageHeight / image.height);
+      const width = image.width * ratio;
+      const height = image.height * ratio;
+
+      pdf.addImage(data, "JPEG", (pageWidth - width) / 2,
+        (pageHeight - height) / 2, width, height);
+    }
+
+    pdf.save("toolora-images.pdf");
+    message.textContent = "Your PDF is ready!";
+  } catch (error) {
+    message.textContent = "Could not create PDF. Please try again.";
+  }
+}
+</script>
 </body>
 </html>
