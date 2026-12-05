@@ -662,5 +662,39 @@ function resizeTooloraImage() {
   message.textContent = "Image resized successfully!";
 }
 </script>
+ 
+<!-- Toolora Background Remover -->
+<section id="background-remover" style="max-width:700px;margin:40px auto;padding:25px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0001;text-align:center;font-family:Arial,sans-serif;">
+  <h2>Background Remover</h2>
+  <p>Remove image backgrounds and create transparent PNGs.</p>
+
+  <input type="file" id="bgImageFile" accept="image/*">
+  <br><br>
+
+  <button onclick="removeImageBackground()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
+    Remove Background
+  </button>
+
+  <div id="bgImagePreview" style="margin:20px auto;"></div>
+  <p id="bgImageMessage"></p>
+</section>
+
+<script>
+function removeImageBackground() {
+  const file = document.getElementById("bgImageFile").files[0];
+  const message = document.getElementById("bgImageMessage");
+  const preview = document.getElementById("bgImagePreview");
+
+  preview.innerHTML = "";
+
+  if (!file) {
+    message.textContent = "Please select an image first.";
+    return;
+  }
+
+  message.textContent =
+    "Background removal service is not connected yet. Please check back soon.";
+}
+</script>
 </body>
 </html>
