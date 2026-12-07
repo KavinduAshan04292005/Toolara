@@ -766,9 +766,11 @@ function resizeTooloraImage() {
  
 <!-- Toolora Background Remover -->
 
+<script type="module">
+import { removeBackground } from
+"https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
 
-<script>
-function removeImageBackground() {
+window.removeImageBackground = async function () {
   const file = document.getElementById("bgImageFile").files[0];
   const message = document.getElementById("bgImageMessage");
   const preview = document.getElementById("bgImagePreview");
@@ -780,9 +782,25 @@ function removeImageBackground() {
     return;
   }
 
-  message.textContent =
-    "Background removal service is not connected yet. Please check back soon.";
-}
+  try {
+    message.textContent = "Removing background... Please wait.";
+
+    const result = await removeBackground(file);
+    const imageURL = URL.createObjectURL(result);
+
+    const img = document.createElement("img");
+    img.src = imageURL;
+    img.style.maxWidth = "100%";
+    img.style.borderRadius = "10px";
+
+    preview.appendChild(img);
+
+    message.textContent = "Background removed successfully!";
+  } catch (error) {
+    message.textContent = "Something went wrong. Please try again.";
+    console.error(error);
+  }
+};
 </script>
  
 <!-- Toolora Text to PDF -->
