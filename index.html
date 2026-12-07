@@ -766,6 +766,7 @@ function resizeTooloraImage() {
  
 <!-- Toolora Background Remover -->
 
+
 <script type="module">
 import { removeBackground } from
 "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
@@ -783,9 +784,23 @@ window.removeImageBackground = async function () {
   }
 
   try {
-    message.textContent = "Removing background... Please wait.";
+    message.textContent = "Starting AI model...";
 
-    const result = await removeBackground(file);
+    const config = {
+      model: "small",
+      debug: true,
+      progress: (key, current, total) => {
+        if (total > 0) {
+          const percent = Math.round((current / total) * 100);
+          message.textContent =
+            "Loading / Processing: " + key + " - " + percent + "%";
+        } else {
+          message.textContent = "Processing: " + key;
+        }
+      }
+    };
+
+    const result = await removeBackground(file, config);
     const imageURL = URL.createObjectURL(result);
 
     const img = document.createElement("img");
@@ -796,15 +811,15 @@ window.removeImageBackground = async function () {
     preview.appendChild(img);
 
     message.textContent = "Background removed successfully!";
+
   } catch (error) {
-    message.textContent = "Something went wrong. Please try again.";
-    console.error(error);
+    message.textContent = "Error: " + error.message;
+    console.error("Background Removal Error:", error);
   }
 };
 </script>
- 
-<!-- Toolora Text to PDF -->
 
+<!-- Toolora Text to PDF -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
