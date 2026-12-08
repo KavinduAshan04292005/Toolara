@@ -87,10 +87,36 @@ nav a:hover {
   flex-shrink: 0;
 }
 nav a{margin-left:20px;text-decoration:none;color:#42516d;font-weight:600}
-.hero{
- padding:75px 20px 85px;text-align:center;color:white;
- background:linear-gradient(120deg,#2459d3,#7955e9);
+
+.hero {
+  padding: 85px 20px 95px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #101a35 0%,
+    #2459d3 55%,
+    #6546d9 100%
+  );
+  position: relative;
+  overflow: hidden;
 }
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #dbeafe;
+  max-width: 650px;
+  margin: 0 auto 25px;
+  line-height: 1.7;
+}
+
 .hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:12px}
 .hero p{font-size:17px;color:#e5eaff}
 .searchbox{
