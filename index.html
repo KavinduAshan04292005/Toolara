@@ -303,20 +303,6 @@ footer strong{color:white}
   <a id="resizeDownload" style="display:none;padding:12px 25px;background:#16a36a;color:white;text-decoration:none;border-radius:8px;" download="toolora-resized.jpg">Download Image</a>
   <p id="resizeMessage"></p>
   </div>
-  <div class="card" id="background-remover" data-category="other" data-name="background remover">
-  <h2>Background Remover</h2>
-  <p>Remove image backgrounds and create transparent PNGs.</p>
-
-  <input type="file" id="bgImageFile" accept="image/*">
-  <br><br>
-
-  <button onclick="removeImageBackground()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Remove Background
-  </button>
-
-  <div id="bgImagePreview" style="margin:20px auto;"></div>
-  <p id="bgImageMessage"></p>
-</div>
   <div class="card" id="text-to-pdf" data-category="other" data-name="text to pdf">
   <h2>Text to PDF Converter</h2>
   <p>Write your text and download it as a PDF for free.</p>
@@ -762,61 +748,6 @@ function resizeTooloraImage() {
 
   message.textContent = "Image resized successfully!";
 }
-</script>
- 
-<!-- Toolora Background Remover -->
-
-
-<script type="module">
-import { removeBackground } from
-"https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
-
-window.removeImageBackground = async function () {
-  const file = document.getElementById("bgImageFile").files[0];
-  const message = document.getElementById("bgImageMessage");
-  const preview = document.getElementById("bgImagePreview");
-
-  preview.innerHTML = "";
-
-  if (!file) {
-    message.textContent = "Please select an image first.";
-    return;
-  }
-
-  try {
-    message.textContent = "Starting AI model...";
-
-    const config = {
-      model: "small",
-      debug: true,
-      progress: (key, current, total) => {
-        if (total > 0) {
-          const percent = Math.round((current / total) * 100);
-          message.textContent =
-            "Loading / Processing: " + key + " - " + percent + "%";
-        } else {
-          message.textContent = "Processing: " + key;
-        }
-      }
-    };
-
-    const result = await removeBackground(file, config);
-    const imageURL = URL.createObjectURL(result);
-
-    const img = document.createElement("img");
-    img.src = imageURL;
-    img.style.maxWidth = "100%";
-    img.style.borderRadius = "10px";
-
-    preview.appendChild(img);
-
-    message.textContent = "Background removed successfully!";
-
-  } catch (error) {
-    message.textContent = "Error: " + error.message;
-    console.error("Background Removal Error:", error);
-  }
-};
 </script>
 
 <!-- Toolora Text to PDF -->
