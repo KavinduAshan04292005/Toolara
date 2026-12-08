@@ -48,8 +48,25 @@ header{
  align-items:center;box-shadow:0 2px 15px #15244b0c;
  position:sticky;top:0;z-index:10;
 }
-.logo{font-size:27px;font-weight:800;color:#2459d3}
-.logo span{color:#8b5cf6}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 29px;
+  font-weight: 800;
+  color: #2459d3;
+}
+
+.logo span {
+  color: #8b5cf6;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+}
 nav a{margin-left:20px;text-decoration:none;color:#42516d;font-weight:600}
 .hero{
  padding:75px 20px 85px;text-align:center;color:white;
@@ -132,12 +149,19 @@ footer strong{color:white}
 <body>
 
 <header>
- <div class="logo">⚡ Tool<span>ora</span></div>
- <nav>
-  <a href="#">Home</a>
-  <a href="#tools">Tools</a>
-  <a href="#about">About</a>
- </nav>
+  <div class="logo">
+    <svg class="logo-icon" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="25" cy="25" r="22" fill="#eaf2ff"/>
+      <path d="M10 12 H40 L36 20 H29 L23 39 H15 L21 20 H13 Z" fill="#2563eb"/>
+      <path d="M29 22 L19 34 H26 L22 45 L36 29 H28 Z" fill="#facc15"/>
+    </svg>
+    Tool<span>ora</span>
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#tools">Tools</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
 <section class="hero">
