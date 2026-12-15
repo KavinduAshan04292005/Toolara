@@ -377,21 +377,35 @@ footer a:hover {
 
  <div class="tools">
 
- <div class="card" data-category="math" data-name="calculator">
+<div class="card" data-category="math" data-name="calculator">
   <div class="emoji">🧮</div>
-  <h3>Calculator</h3>
-  <p>Calculate numbers quickly and easily.</p>
-  <input id="n1" type="number" placeholder="First number">
-  <select id="op">
-   <option value="+">Addition (+)</option>
-   <option value="-">Subtraction (-)</option>
-   <option value="*">Multiplication (×)</option>
-   <option value="/">Division (÷)</option>
+
+  <h3>Free Online Calculator</h3>
+
+  <p>
+    Use this free online calculator to add, subtract,
+    multiply and divide numbers quickly and easily.
+  </p>
+
+  <input id="n1" type="number" placeholder="First number"
+         aria-label="First number">
+
+  <select id="op" aria-label="Calculation operation">
+    <option value="+">Addition (+)</option>
+    <option value="-">Subtraction (-)</option>
+    <option value="*">Multiplication (×)</option>
+    <option value="/">Division (÷)</option>
   </select>
-  <input id="n2" type="number" placeholder="Second number">
+
+  <input id="n2" type="number" placeholder="Second number"
+         aria-label="Second number">
+
   <button onclick="calc()">Calculate</button>
-  <div class="result" id="calcResult">Your result appears here</div>
- </div>
+
+  <div class="result" id="calcResult" aria-live="polite">
+    Your result appears here
+  </div>
+</div>
 
  <div class="card" data-category="text" data-name="word counter">
   <div class="emoji">🔤</div>
