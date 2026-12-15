@@ -407,13 +407,28 @@ footer a:hover {
   </div>
 </div>
 
- <div class="card" data-category="text" data-name="word counter">
+<div class="card" data-category="text" data-name="word counter">
   <div class="emoji">🔤</div>
-  <h3>Word Counter</h3>
-  <p>Count words and characters in your text.</p>
-  <textarea id="words" rows="3" placeholder="Enter your text..." oninput="countWords()"></textarea>
-  <div class="result" id="wordResult">Words: 0 | Characters: 0</div>
- </div>
+
+  <h3>Free Online Word Counter</h3>
+
+  <p>
+    Count words, characters and text length instantly
+    with this free online word counter.
+  </p>
+
+  <textarea
+    id="words"
+    rows="3"
+    placeholder="Enter your text..."
+    aria-label="Enter text to count words and characters"
+    oninput="countWords()"
+  ></textarea>
+
+  <div class="result" id="wordResult" aria-live="polite">
+    Words: 0 | Characters: 0
+  </div>
+</div>
 
  <div class="card" data-category="other" data-name="password generator">
   <div class="emoji">🔐</div>
