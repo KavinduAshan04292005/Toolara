@@ -430,15 +430,33 @@ footer a:hover {
   </div>
 </div>
 
- <div class="card" data-category="other" data-name="password generator">
+<div class="card" data-category="other" data-name="password generator">
   <div class="emoji">🔐</div>
-  <h3>Password Generator</h3>
-  <p>Generate a random password.</p>
-  <input id="passLength" type="number" value="12" min="8" max="32">
+
+  <h3>Free Password Generator</h3>
+
+  <p>
+    Generate a random password with your preferred length
+    using this free online password generator.
+  </p>
+
+  <input
+    id="passLength"
+    type="number"
+    value="12"
+    min="8"
+    max="32"
+    aria-label="Password length"
+  >
+
   <button onclick="password()">Generate Password</button>
-  <div class="result" id="passResult">Your password appears here</div>
+
+  <div class="result" id="passResult" aria-live="polite">
+    Your password appears here
+  </div>
+
   <button onclick="copyPass()">Copy Password</button>
- </div>
+</div>
 
  <div class="card" data-category="other" data-name="age calculator">
   <div class="emoji">📅</div>
