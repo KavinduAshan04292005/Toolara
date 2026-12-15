@@ -460,13 +460,28 @@ footer a:hover {
 
  <div class="card" data-category="other" data-name="age calculator">
   <div class="emoji">📅</div>
-  <h3>Age Calculator</h3>
-  <p>Find your age in years.</p>
-  <input type="date" id="birthday">
-  <button onclick="age()">Calculate Age</button>
-  <div class="result" id="ageResult">Your age appears here</div>
- </div>
 
+  <h3>Free Online Age Calculator</h3>
+
+  <p>
+    Calculate your exact age in years, months and days
+    using this free online age calculator.
+  </p>
+
+  <label for="birthday">Enter your date of birth:</label>
+
+  <input
+    type="date"
+    id="birthday"
+    aria-label="Date of birth"
+  >
+
+  <button onclick="age()">Calculate Age</button>
+
+  <div class="result" id="ageResult" aria-live="polite">
+    Your age appears here
+  </div>
+</div>
  <div class="card" data-category="math" data-name="unit converter">
   <div class="emoji">🔄</div>
   <h3>Unit Converter</h3>
