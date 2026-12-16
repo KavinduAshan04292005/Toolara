@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free JSON Formatter & Validator - Toolora</title>
+  <meta name="description" content="Format, beautify and validate JSON online for free with Toolora.">
+  <link rel="icon" href="favicon.svg">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header span { color: #a78bfa; }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.1);
+    }
+
+    h1 {
+      color: #2459d3;
+      text-align: center;
+    }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      color: #2459d3;
+      font-weight: bold;
+      margin: 20px 0 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 14px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    button {
+      background: linear-gradient(135deg,#2563eb,#4f46e5);
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px 6px 0 0;
+    }
+
+    button:hover {
+      background: #facc15;
+      color: #101a35;
+    }
+
+    #message {
+      font-weight: bold;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    #output {
+      background: #f8faff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .container { margin: 25px auto; }
+      .tool-box { padding: 22px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">⚡ Tool<span>ora</span></a>
+</header>
+
+<main class="container">
+  <div class="tool-box">
+
+    <h1>Free JSON Formatter & Validator</h1>
+
+    <p>Format, beautify and validate your JSON data instantly.</p>
+
+    <label for="jsonInput">Enter JSON</label>
+
+    <textarea
+      id="jsonInput"
+      placeholder='{"name":"Toolora","free":true}'
+    ></textarea>
+
+    <button onclick="formatJSON()">Format JSON</button>
+    <button onclick="minifyJSON()">Minify JSON</button>
+    <button onclick="clearJSON()">Clear</button>
+
+    <p id="message" aria-live="polite">
+      Enter JSON data to get started.
+    </p>
+
+    <label for="output">Formatted Output</label>
+
+    <textarea
+      id="output"
+      readonly
+      placeholder="Formatted JSON will appear here..."
+    ></textarea>
+
+    <button onclick="copyJSON()">Copy Output</button>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script>
+  function getJSON() {
+    const input = document.getElementById("jsonInput").value.trim();
+
+    if (!input) {
+      throw new Error("Please enter some JSON data first.");
+    }
+
+    return JSON.parse(input);
+  }
+
+  function formatJSON() {
+    const message = document.getElementById("message");
+    const output = document.getElementById("output");
+
+    try {
+      const data = getJSON();
+
+      output.value = JSON.stringify(data, null, 2);
+
+      message.textContent = "Valid JSON! Successfully formatted.";
+      message.style.color = "#16a34a";
+
+    } catch (error) {
+      output.value = "";
+      message.textContent = "Invalid JSON: " + error.message;
+      message.style.color = "#dc2626";
+    }
+  }
+
+  function minifyJSON() {
+    const message = document.getElementById("message");
+    const output = document.getElementById("output");
+
+    try {
+      const data = getJSON();
+
+      output.value = JSON.stringify(data);
+
+      message.textContent = "Valid JSON! Successfully minified.";
+      message.style.color = "#16a34a";
+
+    } catch (error) {
+      output.value = "";
+      message.textContent = "Invalid JSON: " + error.message;
+      message.style.color = "#dc2626";
+    }
+  }
+
+  async function copyJSON() {
+    const output = document.getElementById("output");
+    const message = document.getElementById("message");
+
+    if (!output.value) {
+      message.textContent = "There is no output to copy.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(output.value);
+      message.textContent = "Output copied successfully!";
+      message.style.color = "#16a34a";
+
+    } catch (error) {
+      output.select();
+      message.textContent = "Please copy the selected output manually.";
+      message.style.color = "#2459d3";
+    }
+  }
+
+  function clearJSON() {
+    document.getElementById("jsonInput").value = "";
+    document.getElementById("output").value = "";
+
+    const message = document.getElementById("message");
+    message.textContent = "Cleared. Enter new JSON data.";
+    message.style.color = "#64748b";
+  }
+</script>
+
+</body>
+</html>
