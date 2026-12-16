@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Image Resizer - Toolora</title>
+  <meta name="description" content="Resize JPG, PNG and other images online for free. Set custom image dimensions with Toolora.">
+  <link rel="icon" href="favicon.svg">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header span { color: #a78bfa; }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.1);
+      text-align: center;
+    }
+
+    h1 { color: #2459d3; }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    input[type="file"],
+    input[type="number"] {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .dimensions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      text-align: left;
+      margin: 15px 0;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #2459d3;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+      color: #475569;
+    }
+
+    button {
+      background: linear-gradient(135deg,#2563eb,#4f46e5);
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    button:hover {
+      background: #facc15;
+      color: #101a35;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #preview {
+      max-width: 100%;
+      margin: 20px auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    #downloadBtn { display: none; }
+
+    #message {
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .container { margin: 25px auto; }
+      .tool-box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">⚡ Tool<span>ora</span></a>
+</header>
+
+<main class="container">
+  <div class="tool-box">
+
+    <h1>Free Online Image Resizer</h1>
+
+    <p>Upload an image and enter your desired width and height in pixels.</p>
+
+    <input
+      type="file"
+      id="imageFile"
+      accept="image/*"
+      aria-label="Choose an image"
+    >
+
+    <div class="dimensions">
+      <div>
+        <label for="resizeWidth">Width (px)</label>
+        <input type="number" id="resizeWidth" min="1" max="10000" placeholder="Width">
+      </div>
+
+      <div>
+        <label for="resizeHeight">Height (px)</label>
+        <input type="number" id="resizeHeight" min="1" max="10000" placeholder="Height">
+      </div>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="keepRatio" checked>
+      Keep aspect ratio
+    </label>
+
+    <button id="resizeBtn" onclick="resizeImage()">Resize Image</button>
+
+    <p id="message" aria-live="polite">Select an image to get started.</p>
+
+    <img id="preview" alt="Resized image preview" style="display:none;">
+
+    <button id="downloadBtn" onclick="downloadImage()">
+      Download Resized Image
+    </button>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script>
+  let originalImage = null;
+  let resizedData = null;
+  let imageType = "image/png";
+
+  const fileInput = document.getElementById("imageFile");
+  const widthInput = document.getElementById("resizeWidth");
+  const heightInput = document.getElementById("resizeHeight");
+  const ratioCheckbox = document.getElementById("keepRatio");
+
+  fileInput.addEventListener("change", function() {
+    const file = fileInput.files[0];
+
+    originalImage = null;
+    resizedData = null;
+
+    document.getElementById("preview").style.display = "none";
+    document.getElementById("downloadBtn").style.display = "none";
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      document.getElementById("message").textContent =
+        "Please select a valid image file.";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      const img = new Image();
+
+      img.onload = function() {
+        originalImage = img;
+        imageType = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
+
+        widthInput.value = img.width;
+        heightInput.value = img.height;
+
+        document.getElementById("message").textContent =
+          "Image loaded: " + img.width + " × " + img.height + " pixels.";
+        document.getElementById("message").style.color = "#16a34a";
+      };
+
+      img.onerror = function() {
+        document.getElementById("message").textContent =
+          "Could not load this image.";
+      };
+
+      img.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  widthInput.addEventListener("input", function() {
+    if (!originalImage || !ratioCheckbox.checked) return;
+
+    const width = Number(widthInput.value);
+    if (width > 0) {
+      heightInput.value = Math.round(
+        width * originalImage.height / originalImage.width
+      );
+    }
+  });
+
+  heightInput.addEventListener("input", function() {
+    if (!originalImage || !ratioCheckbox.checked) return;
+
+    const height = Number(heightInput.value);
+    if (height > 0) {
+      widthInput.value = Math.round(
+        height * originalImage.width / originalImage.height
+      );
+    }
+  });
+
+  function resizeImage() {
+    const message = document.getElementById("message");
+    const preview = document.getElementById("preview");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    if (!originalImage) {
+      message.textContent = "Please select an image first.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    const width = Number(widthInput.value);
+    const height = Number(heightInput.value);
+
+    if (!Number.isInteger(width) || !Number.isInteger(height) ||
+        width < 1 || height < 1 || width > 10000 || height > 10000) {
+      message.textContent = "Enter valid dimensions between 1 and 10000 pixels.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext("2d");
+
+    if (imageType === "image/jpeg") {
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+    }
+
+    context.drawImage(originalImage, 0, 0, width, height);
+
+    resizedData = canvas.toDataURL(imageType, 0.92);
+
+    preview.src = resizedData;
+    preview.style.display = "block";
+    downloadBtn.style.display = "inline-block";
+
+    message.textContent = "Image resized successfully!";
+    message.style.color = "#16a34a";
+  }
+
+  function downloadImage() {
+    if (!resizedData) return;
+
+    const link = document.createElement("a");
+    link.href = resizedData;
+    link.download = "toolora-resized-image." +
+      (imageType === "image/jpeg" ? "jpg" : "png");
+
+    link.click();
+  }
+</script>
+
+</body>
+</html>
