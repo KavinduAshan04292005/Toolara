@@ -475,234 +475,119 @@ footer a:hover {
   </a>
 </div>
    
+
 <div class="card" data-category="text" data-name="text case converter">
   <div class="emoji">📝</div>
+
   <h3>Free Online Text Case Converter</h3>
+
   <p>
     Convert your text to uppercase, lowercase or title case
     instantly with this free online text case converter.
   </p>
-  <textarea
-    id="caseText"
-    rows="3"
-    placeholder="Enter your text..."
-    aria-label="Enter text to convert"
-  ></textarea>
-  <button onclick="change('upper')">UPPERCASE</button>
-  <button onclick="change('lower')">lowercase</button>
-  <button onclick="change('title')">Title Case</button>
-  <div class="result" id="caseResult" aria-live="polite">
-    Converted text appears here
-  </div>
+
+  <a href="text-case-converter.html" class="btn">
+    Open Text Case Converter
+  </a>
 </div>
 
 
 <div class="card" id="qr-generator" data-category="other" data-name="qr code generator">
   <div class="emoji">📱</div>
+
   <h3>Free Online QR Code Generator</h3>
+
   <p>
     Create and download free QR codes for website links
     or text using this easy online QR code generator.
   </p>
 
-  <input
-    id="qrInput"
-    type="text"
-    placeholder="Enter website URL or text"
-    aria-label="Enter website URL or text"
-    style="width:90%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:15px 0;"
-  >
-
-  <br>
-
-  <button onclick="generateQR()"
-    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Generate QR Code
-  </button>
-
-  <div id="qrResult" style="margin:25px auto;" aria-live="polite"></div>
-
-  <button id="qrDownload" onclick="downloadQR()"
-    style="display:none;padding:12px 25px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Download QR Code
-  </button>
-
-  <p id="qrMessage" style="color:#d33;" aria-live="polite"></p>
+  <a href="qr-code-generator.html" class="btn">
+    Open QR Code Generator
+  </a>
 </div>
 
 
 <div class="card" id="image-to-pdf" data-category="other" data-name="image to pdf">
   <div class="emoji">📄</div>
+
   <h3>Free Image to PDF Converter</h3>
+
   <p>
     Convert multiple images into a PDF file quickly
     and easily with this free online image to PDF converter.
   </p>
 
-  <input
-    type="file"
-    id="imageFiles"
-    accept="image/*"
-    multiple
-    aria-label="Select images to convert into PDF"
-    style="margin:15px 0;"
-  >
-  <br>
-
-  <button onclick="convertImagesToPDF()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Convert Images to PDF
-  </button>
-
-  <p id="pdfMessage" aria-live="polite"></p>
+  <a href="image-to-pdf.html" class="btn">
+    Open Image to PDF Converter
+  </a>
 </div>
 
 
 <div class="card" id="pdf-to-image" data-category="other" data-name="pdf to image">
   <div class="emoji">🖼️</div>
+
   <h3>Free PDF to JPG Converter</h3>
+
   <p>
     Convert PDF pages into JPG images easily with
     this free online PDF to image converter.
   </p>
 
-  <input
-    type="file"
-    id="pdfFile"
-    accept="application/pdf"
-    aria-label="Select a PDF file to convert into images"
-    style="margin:15px 0;"
-  >
-  <br>
-
-  <button onclick="convertPDFToImages()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Convert PDF to JPG
-  </button>
-
-  <div id="pdfImages" style="margin:20px auto;"></div>
-  <p id="pdfImageMessage" aria-live="polite"></p>
+  <a href="pdf-to-image.html" class="btn">
+    Open PDF to JPG Converter
+  </a>
 </div>
 
-  
+
 <div class="card" id="image-resizer" data-category="other" data-name="image resizer">
   <div class="emoji">📐</div>
+
   <h3>Free Online Image Resizer</h3>
+
   <p>
     Resize your images online by choosing custom width
     and height. Keep the original aspect ratio and
     download your resized image for free.
   </p>
 
-  <input
-    type="file"
-    id="resizeImage"
-    accept="image/*"
-    aria-label="Choose an image to resize"
-  >
-  <br><br>
-
-  <label for="resizeWidth">Width (px)</label>
-  <input type="number" id="resizeWidth" min="1" max="10000"
-    placeholder="Width"
-    aria-label="Image width in pixels"
-    style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
-
-  <label for="resizeHeight">Height (px)</label>
-  <input type="number" id="resizeHeight" min="1" max="10000"
-    placeholder="Height"
-    aria-label="Image height in pixels"
-    style="width:100px;padding:10px;margin:8px;border:1px solid #ccc;border-radius:6px;">
-
-  <br>
-  <label style="display:inline-block;margin:12px;">
-    <input type="checkbox" id="keepRatio" checked>
-    Keep aspect ratio
-  </label>
-  <br>
-
-  <button onclick="resizeTooloraImage()" style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Resize Image
-  </button>
-
-  <div id="resizePreview" style="margin:20px auto;"></div>
-
-  <a id="resizeDownload" style="display:none;padding:12px 25px;background:#16a36a;color:white;text-decoration:none;border-radius:8px;" download="toolora-resized.jpg">
-    Download Resized Image
+  <a href="image-resizer.html" class="btn">
+    Open Image Resizer
   </a>
-
-  <p id="resizeMessage" aria-live="polite"></p>
 </div>
 
 
 <div class="card" id="text-to-pdf" data-category="other" data-name="text to pdf">
   <div class="emoji">📝</div>
+
   <h3>Free Online Text to PDF Converter</h3>
+
   <p>
     Write or paste your text and convert it into a
     downloadable PDF document for free with this
     easy online text to PDF converter.
   </p>
 
-  <input
-    type="text"
-    id="textPdfTitle"
-    placeholder="Enter PDF file name"
-    aria-label="PDF file name"
-    style="width:90%;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;"
-  >
-
-  <textarea
-    id="textPdfContent"
-    placeholder="Write your text here..."
-    aria-label="Enter text to convert into PDF"
-    style="width:90%;height:180px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:Arial,sans-serif;"
-  ></textarea>
-
-  <br>
-  <button onclick="createTooloraPDF()"
-    style="padding:12px 25px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;">
-    Download PDF
-  </button>
-
-  <p id="textPdfMessage" aria-live="polite"></p>
+  <a href="text-to-pdf.html" class="btn">
+    Open Text to PDF Converter
+  </a>
 </div>
-
  
+
 <div class="card" id="json-formatter" data-category="other" data-name="json formatter">
   <div class="emoji">💻</div>
+
   <h3>Free Online JSON Formatter & Validator</h3>
+
   <p>
     Format, validate and copy JSON data easily with
     this free online JSON formatter and validator.
     Make your JSON code clean and readable.
   </p>
 
-  <textarea
-    id="jsonInput"
-    placeholder="Paste your JSON here..."
-    aria-label="Enter JSON code to format and validate"
-    style="width:90%;height:160px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"
-  ></textarea>
-
-  <br>
-  <button onclick="formatTooloraJSON()"
-    style="padding:12px 20px;background:#5145cd;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
-    Format JSON
-  </button>
-
-  <button onclick="copyTooloraJSON()"
-    style="padding:12px 20px;background:#16a36a;color:white;border:0;border-radius:8px;cursor:pointer;margin:5px;">
-    Copy JSON
-  </button>
-
-  <p id="jsonMessage" aria-live="polite"></p>
-
-  <textarea
-    id="jsonOutput"
-    readonly
-    placeholder="Formatted JSON will appear here..."
-    aria-label="Formatted JSON output"
-    style="width:90%;height:200px;padding:12px;margin:10px;border:1px solid #ccc;border-radius:8px;font-family:monospace;"
-  ></textarea>
+  <a href="json-formatter.html" class="btn">
+    Open JSON Formatter
+  </a>
 </div>
  </div>
 </main>
