@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Online Unit Converter - Toolora</title>
+  <meta name="description" content="Convert kilometers, miles, kilograms, pounds, centimeters and inches with Toolora's free online unit converter.">
+
+  <link rel="canonical" href="https://kavinduashan04292005.github.io/Toolara/unit-converter.html">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 { color: white; margin: 0; }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+    }
+
+    h1 {
+      color: #2459d3;
+      text-align: center;
+    }
+
+    .description {
+      text-align: center;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin-top: 9px;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 16px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2459d3;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #4f46e5; }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #eaf2ff;
+      border-radius: 10px;
+      text-align: center;
+      color: #2459d3;
+      font-size: 20px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .info {
+      margin-top: 30px;
+      line-height: 1.8;
+      color: #475569;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #101a35;
+      color: white;
+    }
+
+    @media(max-width: 500px) {
+      .container { margin: 20px auto; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>⚡ Toolora</h2>
+  <a href="index.html">Home</a>
+</header>
+
+<main class="container">
+
+  <div class="card">
+    <h1>Free Online Unit Converter</h1>
+
+    <p class="description">
+      Convert common units of distance and weight quickly and easily.
+    </p>
+
+    <label for="unitValue">Enter Value</label>
+    <input type="number" id="unitValue" placeholder="Enter a number">
+
+    <label for="unitType">Choose Conversion</label>
+    <select id="unitType">
+      <option value="km">Kilometers to Miles</option>
+      <option value="mile">Miles to Kilometers</option>
+      <option value="kg">Kilograms to Pounds</option>
+      <option value="lb">Pounds to Kilograms</option>
+      <option value="cm">Centimeters to Inches</option>
+      <option value="inch">Inches to Centimeters</option>
+    </select>
+
+    <button onclick="convertUnit()">Convert</button>
+
+    <div class="result" id="unitResult" aria-live="polite">
+      Result will appear here
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>About This Unit Converter</h2>
+    <p>
+      Toolora's free unit converter helps you convert common distance and weight measurements between different units.
+    </p>
+
+    <h2>How to Use</h2>
+    <p>
+      Enter a value, select the conversion type and press Convert to see the result.
+    </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is this unit converter free?</h3>
+    <p>Yes. You can use it for free.</p>
+
+    <h3>Which units can I convert?</h3>
+    <p>You can convert kilometers, miles, kilograms, pounds, centimeters and inches.</p>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script>
+  function convertUnit() {
+    const value = Number(document.getElementById("unitValue").value);
+    const type = document.getElementById("unitType").value;
+    const result = document.getElementById("unitResult");
+
+    if (document.getElementById("unitValue").value.trim() === "" ||
+        !Number.isFinite(value)) {
+      result.textContent = "Please enter a valid number.";
+      return;
+    }
+
+    let answer;
+    let unit;
+
+    switch (type) {
+      case "km":
+        answer = value * 0.621371;
+        unit = "miles";
+        break;
+      case "mile":
+        answer = value / 0.621371;
+        unit = "kilometers";
+        break;
+      case "kg":
+        answer = value * 2.20462;
+        unit = "pounds";
+        break;
+      case "lb":
+        answer = value / 2.20462;
+        unit = "kilograms";
+        break;
+      case "cm":
+        answer = value / 2.54;
+        unit = "inches";
+        break;
+      case "inch":
+        answer = value * 2.54;
+        unit = "centimeters";
+        break;
+    }
+
+    result.textContent =
+      answer.toLocaleString("en-US", {
+        maximumFractionDigits: 6
+      }) + " " + unit;
+  }
+</script>
+
+</body>
+</html>
