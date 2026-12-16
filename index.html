@@ -395,6 +395,7 @@ footer a:hover {
 
  <div class="tools">
 
+
 <div class="card" data-category="math" data-name="calculator">
   <div class="emoji">🧮</div>
 
@@ -405,25 +406,11 @@ footer a:hover {
     multiply and divide numbers quickly and easily.
   </p>
 
-  <input id="n1" type="number" placeholder="First number"
-         aria-label="First number">
-
-  <select id="op" aria-label="Calculation operation">
-    <option value="+">Addition (+)</option>
-    <option value="-">Subtraction (-)</option>
-    <option value="*">Multiplication (×)</option>
-    <option value="/">Division (÷)</option>
-  </select>
-
-  <input id="n2" type="number" placeholder="Second number"
-         aria-label="Second number">
-
-  <button onclick="calc()">Calculate</button>
-
-  <div class="result" id="calcResult" aria-live="polite">
-    Your result appears here
-  </div>
+  <a href="calculator.html" class="btn">
+    Open Calculator
+  </a>
 </div>
+
 
 <div class="card" data-category="text" data-name="word counter">
   <div class="emoji">🔤</div>
@@ -435,18 +422,11 @@ footer a:hover {
     with this free online word counter.
   </p>
 
-  <textarea
-    id="words"
-    rows="3"
-    placeholder="Enter your text..."
-    aria-label="Enter text to count words and characters"
-    oninput="countWords()"
-  ></textarea>
-
-  <div class="result" id="wordResult" aria-live="polite">
-    Words: 0 | Characters: 0
-  </div>
+  <a href="word-counter.html" class="btn">
+    Open Word Counter
+  </a>
 </div>
+
 
 <div class="card" data-category="other" data-name="password generator">
   <div class="emoji">🔐</div>
@@ -458,25 +438,13 @@ footer a:hover {
     using this free online password generator.
   </p>
 
-  <input
-    id="passLength"
-    type="number"
-    value="12"
-    min="8"
-    max="32"
-    aria-label="Password length"
-  >
-
-  <button onclick="password()">Generate Password</button>
-
-  <div class="result" id="passResult" aria-live="polite">
-    Your password appears here
-  </div>
-
-  <button onclick="copyPass()">Copy Password</button>
+  <a href="password-generator.html" class="btn">
+    Open Password Generator
+  </a>
 </div>
 
- <div class="card" data-category="other" data-name="age calculator">
+
+<div class="card" data-category="other" data-name="age calculator">
   <div class="emoji">📅</div>
 
   <h3>Free Online Age Calculator</h3>
@@ -486,54 +454,11 @@ footer a:hover {
     using this free online age calculator.
   </p>
 
-  <label for="birthday">Enter your date of birth:</label>
-
-  <input
-    type="date"
-    id="birthday"
-    aria-label="Date of birth"
-  >
-
-  <button onclick="age()">Calculate Age</button>
-
-  <div class="result" id="ageResult" aria-live="polite">
-    Your age appears here
-  </div>
+  <a href="age-calculator.html" class="btn">
+    Open Age Calculator
+  </a>
 </div>
-<div class="card" data-category="math" data-name="unit converter">
-  <div class="emoji">🔄</div>
-
-  <h3>Free Online Unit Converter</h3>
-
-  <p>
-    Convert kilometers, miles, kilograms, pounds,
-    centimeters and inches quickly with this free unit converter.
-  </p>
-
-  <input
-    type="number"
-    id="unitValue"
-    placeholder="Enter value"
-    aria-label="Value to convert"
-  >
-
-  <select id="unitType" aria-label="Choose conversion type">
-    <option value="km">Kilometers to Miles</option>
-    <option value="mile">Miles to Kilometers</option>
-    <option value="kg">Kilograms to Pounds</option>
-    <option value="lb">Pounds to Kilograms</option>
-    <option value="cm">Centimeters to Inches</option>
-    <option value="inch">Inches to Centimeters</option>
-  </select>
-
-  <button onclick="convert()">Convert</button>
-
-  <div class="result" id="unitResult" aria-live="polite">
-    Your result appears here
-  </div>
-</div>
-
- 
+   
 <div class="card" data-category="text" data-name="text case converter">
   <div class="emoji">📝</div>
   <h3>Free Online Text Case Converter</h3>
