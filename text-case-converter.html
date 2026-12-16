@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Online Text Case Converter - Toolora</title>
+  <meta name="description" content="Convert text to uppercase, lowercase and title case with Toolora's free online text case converter.">
+
+  <link rel="canonical" href="https://kavinduashan04292005.github.io/Toolara/text-case-converter.html">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 { color: white; margin: 0; }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+    }
+
+    h1 {
+      color: #2459d3;
+      text-align: center;
+    }
+
+    .description {
+      text-align: center;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 15px;
+      margin-top: 15px;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 16px;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 13px 8px;
+      border: none;
+      border-radius: 10px;
+      background: #2459d3;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #4f46e5; }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf2ff;
+      border-radius: 10px;
+      min-height: 80px;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    .copy-button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    #message {
+      color: #2459d3;
+      text-align: center;
+    }
+
+    .info {
+      margin-top: 30px;
+      line-height: 1.8;
+      color: #475569;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #101a35;
+      color: white;
+    }
+
+    @media(max-width: 500px) {
+      .container { margin: 20px auto; }
+      .card { padding: 20px; }
+      .buttons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>⚡ Toolora</h2>
+  <a href="index.html">Home</a>
+</header>
+
+<main class="container">
+
+  <div class="card">
+    <h1>Free Online Text Case Converter</h1>
+
+    <p class="description">
+      Convert your text into uppercase, lowercase or title case instantly.
+    </p>
+
+    <textarea
+      id="textInput"
+      placeholder="Enter or paste your text here..."
+      aria-label="Enter text to convert">
+    </textarea>
+
+    <div class="buttons">
+      <button onclick="convertText('upper')">UPPERCASE</button>
+      <button onclick="convertText('lower')">lowercase</button>
+      <button onclick="convertText('title')">Title Case</button>
+    </div>
+
+    <div class="result" id="textResult" aria-live="polite">
+      Converted text will appear here.
+    </div>
+
+    <button class="copy-button" onclick="copyText()">
+      Copy Converted Text
+    </button>
+
+    <p id="message" aria-live="polite"></p>
+  </div>
+
+  <div class="info">
+    <h2>About This Text Case Converter</h2>
+    <p>
+      Toolora's free text case converter helps you change text into uppercase, lowercase and title case.
+    </p>
+
+    <h2>How to Use</h2>
+    <p>
+      Enter your text, choose a conversion option and view the converted result. You can also copy the result.
+    </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is this text converter free?</h3>
+    <p>Yes. You can use it for free.</p>
+
+    <h3>Which text formats are available?</h3>
+    <p>You can convert text into uppercase, lowercase and title case.</p>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script>
+  function convertText(type) {
+    const input = document.getElementById("textInput").value;
+    const result = document.getElementById("textResult");
+    const message = document.getElementById("message");
+
+    if (!input.trim()) {
+      result.textContent = "Please enter some text first.";
+      message.textContent = "";
+      return;
+    }
+
+    let converted = input;
+
+    if (type === "upper") {
+      converted = input.toUpperCase();
+    } else if (type === "lower") {
+      converted = input.toLowerCase();
+    } else if (type === "title") {
+      converted = input.toLowerCase().replace(
+        /(^|[\s.!?])([a-z])/g,
+        function(match, separator, letter) {
+          return separator + letter.toUpperCase();
+        }
+      );
+    }
+
+    result.textContent = converted;
+    message.textContent = "";
+  }
+
+  async function copyText() {
+    const result = document.getElementById("textResult");
+    const message = document.getElementById("message");
+    const text = result.textContent;
+
+    if (!text || text === "Converted text will appear here." ||
+        text === "Please enter some text first.") {
+      message.textContent = "Convert some text first.";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(text);
+      message.textContent = "Text copied successfully!";
+    } catch (error) {
+      message.textContent = "Copy is unavailable in this browser.";
+    }
+  }
+</script>
+
+</body>
+</html>
