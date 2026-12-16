@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Text to PDF Converter - Toolora</title>
+  <meta name="description" content="Convert your text into a PDF document online for free with Toolora.">
+  <link rel="icon" href="favicon.svg">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header span { color: #a78bfa; }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.1);
+      text-align: center;
+    }
+
+    h1 { color: #2459d3; }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      color: #2459d3;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    button {
+      background: linear-gradient(135deg,#2563eb,#4f46e5);
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #facc15;
+      color: #101a35;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .container { margin: 25px auto; }
+      .tool-box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">⚡ Tool<span>ora</span></a>
+</header>
+
+<main class="container">
+  <div class="tool-box">
+
+    <h1>Free Text to PDF Converter</h1>
+
+    <p>Write or paste your text below and create a downloadable PDF document.</p>
+
+    <label for="pdfTitle">Document Title</label>
+    <input
+      type="text"
+      id="pdfTitle"
+      placeholder="Enter document title"
+      maxlength="100"
+    >
+
+    <label for="pdfContent">Your Text</label>
+    <textarea
+      id="pdfContent"
+      placeholder="Type or paste your text here..."
+    ></textarea>
+
+    <button id="createBtn" onclick="createPDF()">
+      Create PDF
+    </button>
+
+    <p id="message" aria-live="polite">
+      Your PDF will be downloaded to your device.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  function createPDF() {
+    const title = document.getElementById("pdfTitle").value.trim();
+    const content = document.getElementById("pdfContent").value.trim();
+    const message = document.getElementById("message");
+    const button = document.getElementById("createBtn");
+
+    if (!content) {
+      message.textContent = "Please enter some text first.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      message.textContent = "PDF library could not load. Please try again.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Creating your PDF...";
+    message.style.color = "#2459d3";
+
+    try {
+      const { jsPDF } = window.jspdf;
+
+      const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4"
+      });
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      const margin = 15;
+      const maxWidth = pageWidth - margin * 2;
+      let y = 20;
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(18);
+
+      const heading = title || "My Document";
+      const titleLines = pdf.splitTextToSize(heading, maxWidth);
+
+      titleLines.forEach(function(line) {
+        if (y > pageHeight - margin) {
+          pdf.addPage();
+          y = 20;
+        }
+
+        pdf.text(line, margin, y);
+        y += 9;
+      });
+
+      y += 5;
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(11);
+
+      const lines = pdf.splitTextToSize(content, maxWidth);
+      const lineHeight = 6;
+
+      lines.forEach(function(line) {
+        if (y > pageHeight - margin) {
+          pdf.addPage();
+          y = 20;
+        }
+
+        pdf.text(line, margin, y);
+        y += lineHeight;
+      });
+
+      pdf.save("toolora-document.pdf");
+
+      message.textContent = "PDF created successfully!";
+      message.style.color = "#16a34a";
+
+    } catch (error) {
+      message.textContent = "Could not create PDF. Please try again.";
+      message.style.color = "#dc2626";
+
+    } finally {
+      button.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
