@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Online Age Calculator - Toolora</title>
+  <meta name="description" content="Calculate your age in years, months and days with Toolora's free online age calculator.">
+
+  <link rel="canonical" href="https://kavinduashan04292005.github.io/Toolara/age-calculator.html">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 { color: white; margin: 0; }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+    }
+
+    h1 {
+      color: #2459d3;
+      text-align: center;
+    }
+
+    .description {
+      text-align: center;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2459d3;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #4f46e5; }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #eaf2ff;
+      border-radius: 10px;
+      text-align: center;
+      color: #2459d3;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+
+    .info {
+      margin-top: 30px;
+      line-height: 1.8;
+      color: #475569;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #101a35;
+      color: white;
+    }
+
+    @media(max-width: 500px) {
+      .container { margin: 20px auto; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>⚡ Toolora</h2>
+  <a href="index.html">Home</a>
+</header>
+
+<main class="container">
+
+  <div class="card">
+    <h1>Free Online Age Calculator</h1>
+
+    <p class="description">
+      Enter your date of birth to calculate your age in years, months and days.
+    </p>
+
+    <label for="birthDate">Date of Birth</label>
+    <input type="date" id="birthDate">
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="ageResult" aria-live="polite">
+      Your age will appear here
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>About This Age Calculator</h2>
+    <p>
+      Toolora's free age calculator calculates the time between your date of birth and today in years, months and days.
+    </p>
+
+    <h2>How to Use</h2>
+    <p>
+      Select your date of birth and press the Calculate Age button to see your result.
+    </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is this age calculator free?</h3>
+    <p>Yes. You can use it for free.</p>
+
+    <h3>Can I use it on a mobile phone?</h3>
+    <p>Yes. The page is designed for computers, tablets and mobile phones.</p>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script>
+  function calculateAge() {
+    const input = document.getElementById("birthDate");
+    const result = document.getElementById("ageResult");
+
+    if (!input.value) {
+      result.textContent = "Please select your date of birth.";
+      return;
+    }
+
+    const parts = input.value.split("-").map(Number);
+    const birth = new Date(parts[0], parts[1] - 1, parts[2]);
+    const today = new Date();
+
+    if (
+      birth.getFullYear() !== parts[0] ||
+      birth.getMonth() !== parts[1] - 1 ||
+      birth.getDate() !== parts[2] ||
+      birth > today
+    ) {
+      result.textContent = "Please enter a valid date of birth.";
+      return;
+    }
+
+    let years = today.getFullYear() - birth.getFullYear();
+    let months = today.getMonth() - birth.getMonth();
+    let days = today.getDate() - birth.getDate();
+
+    if (days < 0) {
+      months--;
+
+      const previousMonthDays = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        0
+      ).getDate();
+
+      days += previousMonthDays;
+    }
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    result.textContent =
+      years + " Years, " + months + " Months, " + days + " Days";
+  }
+
+  document.getElementById("birthDate").max =
+    new Date().toLocaleDateString("en-CA");
+</script>
+
+</body>
+</html>
