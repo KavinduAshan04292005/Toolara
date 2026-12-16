@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free QR Code Generator - Toolora</title>
+  <meta name="description" content="Create and download QR codes for free with Toolora. Turn text or website links into QR codes easily.">
+  <link rel="icon" href="favicon.svg">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header span {
+      color: #a78bfa;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 55px auto;
+      padding: 20px;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #2459d3;
+      margin-top: 0;
+    }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      resize: vertical;
+      margin: 15px 0;
+    }
+
+    button {
+      background: linear-gradient(135deg,#2563eb,#4f46e5);
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    button:hover {
+      background: #facc15;
+      color: #101a35;
+    }
+
+    #qrResult {
+      margin: 25px auto;
+      display: flex;
+      justify-content: center;
+      min-height: 10px;
+    }
+
+    #qrResult img,
+    #qrResult canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    #downloadBtn {
+      display: none;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .container {
+        margin: 25px auto;
+      }
+
+      .tool-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">⚡ Tool<span>ora</span></a>
+</header>
+
+<main class="container">
+  <div class="tool-box">
+
+    <h1>Free QR Code Generator</h1>
+
+    <p>
+      Create a QR code from any text or website URL.
+      Download your QR code for free!
+    </p>
+
+    <textarea id="qrInput" placeholder="Enter text or website URL here..."></textarea>
+
+    <button onclick="generateQR()">Generate QR Code</button>
+
+    <div id="qrResult"></div>
+
+    <button id="downloadBtn" onclick="downloadQR()">
+      Download QR Code
+    </button>
+
+    <p id="message" aria-live="polite"></p>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+  function generateQR() {
+    const input = document.getElementById("qrInput").value.trim();
+    const result = document.getElementById("qrResult");
+    const message = document.getElementById("message");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    result.innerHTML = "";
+    downloadBtn.style.display = "none";
+
+    if (!input) {
+      message.textContent = "Please enter some text or a URL.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    if (typeof QRCode === "undefined") {
+      message.textContent = "QR library could not load. Please try again.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    new QRCode(result, {
+      text: input,
+      width: 220,
+      height: 220,
+      colorDark: "#101a35",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    downloadBtn.style.display = "inline-block";
+    message.textContent = "Your QR code is ready!";
+    message.style.color = "#16a34a";
+  }
+
+  function downloadQR() {
+    const result = document.getElementById("qrResult");
+    const canvas = result.querySelector("canvas");
+
+    if (!canvas) {
+      document.getElementById("message").textContent =
+        "Please generate a QR code first.";
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.download = "toolora-qr-code.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+</script>
+
+</body>
+</html>
