@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image to PDF Converter - Toolora</title>
+  <meta name="description" content="Convert JPG and PNG images into a PDF document for free with Toolora.">
+  <link rel="icon" href="favicon.svg">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header span { color: #a78bfa; }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.1);
+      text-align: center;
+    }
+
+    h1 { color: #2459d3; }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 15px;
+      margin: 20px 0;
+      border: 1px dashed #93b4ef;
+      border-radius: 10px;
+      background: #f8faff;
+    }
+
+    button {
+      background: linear-gradient(135deg,#2563eb,#4f46e5);
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    button:hover {
+      background: #facc15;
+      color: #101a35;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .container { margin: 25px auto; }
+      .tool-box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">⚡ Tool<span>ora</span></a>
+</header>
+
+<main class="container">
+  <div class="tool-box">
+
+    <h1>Free Image to PDF Converter</h1>
+
+    <p>Select JPG, PNG or other supported images and convert them into one PDF file.</p>
+
+    <input
+      type="file"
+      id="imageFiles"
+      accept="image/*"
+      multiple
+      aria-label="Choose images"
+    >
+
+    <button id="convertBtn" onclick="convertImages()">
+      Convert to PDF
+    </button>
+
+    <p id="message" aria-live="polite">
+      Select your images to get started.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+  async function convertImages() {
+    const input = document.getElementById("imageFiles");
+    const message = document.getElementById("message");
+    const button = document.getElementById("convertBtn");
+
+    const files = Array.from(input.files || []);
+
+    if (files.length === 0) {
+      message.textContent = "Please select at least one image.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      message.textContent = "PDF library could not load. Please try again.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Creating your PDF...";
+    message.style.color = "#2459d3";
+
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4"
+      });
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+
+        if (!file.type.startsWith("image/")) {
+          throw new Error("Please select image files only.");
+        }
+
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("Could not read an image."));
+          reader.readAsDataURL(file);
+        });
+
+        const image = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Could not load an image."));
+          img.src = dataUrl;
+        });
+
+        if (i > 0) pdf.addPage();
+
+        const pageWidth = 210;
+        const pageHeight = 297;
+        const margin = 10;
+
+        const scale = Math.min(
+          (pageWidth - margin * 2) / image.width,
+          (pageHeight - margin * 2) / image.height
+        );
+
+        const width = image.width * scale;
+        const height = image.height * scale;
+
+        const x = (pageWidth - width) / 2;
+        const y = (pageHeight - height) / 2;
+
+        const format = file.type === "image/png" ? "PNG" : "JPEG";
+
+        pdf.addImage(dataUrl, format, x, y, width, height);
+      }
+
+      pdf.save("toolora-images.pdf");
+
+      message.textContent = "PDF created successfully!";
+      message.style.color = "#16a34a";
+
+    } catch (error) {
+      message.textContent = error.message || "Something went wrong. Please try again.";
+      message.style.color = "#dc2626";
+
+    } finally {
+      button.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
