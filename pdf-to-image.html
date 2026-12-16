@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free PDF to Image Converter - Toolora</title>
+  <meta name="description" content="Convert PDF pages into JPG images online for free with Toolora.">
+  <link rel="icon" href="favicon.svg">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5ff;
+      color: #172033;
+    }
+
+    header {
+      background: #101a35;
+      padding: 18px 7%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header span { color: #a78bfa; }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.1);
+      text-align: center;
+    }
+
+    h1 { color: #2459d3; }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 15px;
+      margin: 20px 0;
+      border: 1px dashed #93b4ef;
+      border-radius: 10px;
+      background: #f8faff;
+    }
+
+    button {
+      background: linear-gradient(135deg,#2563eb,#4f46e5);
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    button:hover {
+      background: #facc15;
+      color: #101a35;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    #preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    #preview img {
+      width: 100%;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .container { margin: 25px auto; }
+      .tool-box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">⚡ Tool<span>ora</span></a>
+</header>
+
+<main class="container">
+  <div class="tool-box">
+
+    <h1>Free PDF to Image Converter</h1>
+
+    <p>Select a PDF file and convert its pages into JPG images.</p>
+
+    <input
+      type="file"
+      id="pdfFile"
+      accept="application/pdf,.pdf"
+      aria-label="Choose PDF file"
+    >
+
+    <button id="convertBtn" onclick="convertPDF()">
+      Convert PDF to Images
+    </button>
+
+    <p id="message" aria-live="polite">
+      Select a PDF file to get started.
+    </p>
+
+    <div id="preview"></div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Toolora. All rights reserved.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+
+  async function convertPDF() {
+    const fileInput = document.getElementById("pdfFile");
+    const message = document.getElementById("message");
+    const preview = document.getElementById("preview");
+    const button = document.getElementById("convertBtn");
+
+    preview.innerHTML = "";
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+      message.textContent = "Please select a PDF file first.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    if (!window.pdfjsLib) {
+      message.textContent = "PDF library could not load. Please try again.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    if (file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")) {
+      message.textContent = "Please select a valid PDF file.";
+      message.style.color = "#dc2626";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Converting PDF pages...";
+    message.style.color = "#2459d3";
+
+    try {
+      const buffer = await file.arrayBuffer();
+
+      const pdf = await pdfjsLib.getDocument({
+        data: new Uint8Array(buffer)
+      }).promise;
+
+      if (pdf.numPages > 30) {
+        throw new Error("For this free tool, please use a PDF with up to 30 pages.");
+      }
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 1.5 });
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+        const imageURL = canvas.toDataURL("image/jpeg", 0.92);
+
+        const card = document.createElement("div");
+
+        const image = document.createElement("img");
+        image.src = imageURL;
+        image.alt = "PDF page " + pageNumber;
+
+        const download = document.createElement("a");
+        download.href = imageURL;
+        download.download = "toolora-page-" + pageNumber + ".jpg";
+        download.textContent = "Download Page " + pageNumber;
+        download.style.display = "block";
+        download.style.marginTop = "10px";
+        download.style.color = "#2459d3";
+        download.style.fontWeight = "bold";
+
+        card.appendChild(image);
+        card.appendChild(download);
+        preview.appendChild(card);
+      }
+
+      message.textContent = "Successfully converted " + pdf.numPages + " PDF page(s)!";
+      message.style.color = "#16a34a";
+
+    } catch (error) {
+      message.textContent = error.message || "Could not convert this PDF. Please try another file.";
+      message.style.color = "#dc2626";
+
+    } finally {
+      button.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
